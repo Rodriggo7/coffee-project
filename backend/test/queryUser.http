@@ -1,0 +1,33 @@
+### 3. CONSULTAR TODOS LOS USUARIOS (GET)
+# Aquí verás al "Facundo" manual y al "Facundo App" nuevo
+GET http://localhost:3000/api/users
+Content-Type: application/json
+
+###
+
+### 9. OBTENER PERFIL DE UN USUARIO (GET ONE)
+# Reemplaza EL_ID_AQUI por un ID real de usuario
+GET http://localhost:3000/api/users/6939caa715c02cee5d3a7c1f
+
+###
+
+### 10. ACTUALIZAR USUARIO (Cambiar nombre o teléfono)
+# Reemplaza EL_ID_AQUI por un ID real
+PUT http://localhost:3000/api/users/6939caa715c02cee5d3a7c1f
+Content-Type: application/json
+
+{
+    "name": "Facundo Editado",
+    "phone": "+5491122334455",
+    "preferences": {
+        "notifications": true,
+        "favouriteProducts": ["Latte"]
+    },
+    "isActive": true
+}
+
+###
+
+### 11. ELIMINAR USUARIO (Desactivar)
+# Reemplaza EL_ID_AQUI por un ID real
+DELETE http://localhost:3000/api/users/6939caa715c02cee5d3a7c1f
