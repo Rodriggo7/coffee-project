@@ -3,10 +3,12 @@ import DashboardLayout from "../../components/DashboardLayout";
 import { useProducts } from "../../context/ProductContext";
 import CategoryBar from "../../components/ui/CategoryBar";
 import MenuRow from "../../components/ui/MenuRow";
+import ComingSoonModal from "../../components/ui/ComingSoonModal";
 
 export default function ClientMenu() {
     const { products } = useProducts();
     const [activeCategory, setActiveCategory] = useState('all');
+    const [selectedProduct, setSelectedProduct] = useState(null);
 
     // 1. Categorías Dinámicas
     const categories = useMemo(() => {
@@ -19,14 +21,14 @@ export default function ClientMenu() {
         ? products 
         : products.filter(p => p.category === activeCategory);
 
-    // 3. Lógica de Canje
+    // 3. Lógica de Canje (modal Próximamente hasta habilitar flujo completo)
     const handleRedeem = (product) => {
-        // Aquí validaremos el saldo en el futuro
-        const points = product.pointsPrice || product.price * 100;
-        if(window.confirm(`¿Quieres canjear ${product.name} por ${points} puntos?`)) {
-            alert("¡Canje exitoso! (Simulado)");
-        }
+        setSelectedProduct(product);
     };
+
+    const selectedPoints = selectedProduct
+        ? selectedProduct.pointsPrice || selectedProduct.price * 100
+        : 0;
 
     return (
         <DashboardLayout role="client" showFooter={true}>
@@ -59,6 +61,17 @@ export default function ClientMenu() {
                 </div>
 
             </div>
+
+            <ComingSoonModal
+                isOpen={Boolean(selectedProduct)}
+                onClose={() => setSelectedProduct(null)}
+                featureName="Canje de Puntos"
+                description={
+                    selectedProduct
+                        ? `El canje directo de "${selectedProduct.name}" (${selectedPoints} pts) desde la carta web estará disponible muy pronto.`
+                        : undefined
+                }
+            />
         </DashboardLayout>
     );
 }

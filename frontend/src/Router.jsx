@@ -51,7 +51,6 @@ export default function AppRouter() {
                         <Route path="/client/favorites" element={<ClientFavorites />} />
                         <Route path="/client/coupons" element={<ClientCoupons />} />
                         <Route path="/client/menu" element={<ClientMenu />} />
-                        <Route path="/client/points" element={<ClientPoints />} />
                     </>
                 )}
 

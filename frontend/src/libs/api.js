@@ -45,11 +45,18 @@ export async function fetchApi(service, options = {}) {
 
     // Manejo de errores global
     if (!res.ok) {
+        // Si el token expiró o es inválido en una ruta protegida, limpiamos la sesión
+        if (res.status === 401 && !service.startsWith('/auth/')) {
+            localStorage.removeItem('auth_token');
+            localStorage.removeItem('user_data');
+            window.dispatchEvent(new Event('auth:unauthorized'));
+        }
+
         // Intentamos obtener el mensaje de error del backend
         let errorMessage = "El resultado no es OK.";
         try {
             const errorData = await res.json();
-            errorMessage = errorData.error || errorData.message || errorMessage;
+            errorMessage = errorData.error || errorData.msg || errorData.message || errorMessage;
         // eslint-disable-next-line no-unused-vars
         } catch (e) {
             // Si no es JSON, quizás sea texto plano

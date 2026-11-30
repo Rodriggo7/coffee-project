@@ -5,13 +5,24 @@ const ProductForm = ({ initialData, onSubmit, onCancel }) => {
     // estado inicial
     const defaultData = {
         name: "",
+        description: "",
         category: "cafeteria",
         price: "",
         stock: "",
         image: "/images/default-product.png",
     };
 
-    const [formData, setFormData] = useState(initialData || defaultData);
+    const [formData, setFormData] = useState(() =>
+        initialData
+            ? {
+                ...defaultData,
+                ...initialData,
+                description: initialData.description || "",
+                category: (initialData.category || "cafeteria").toLowerCase(),
+                stock: initialData.stock ?? "",
+            }
+            : defaultData
+    );
 
     const handleChange = (e) => {
         const  { name, value } = e.target;
@@ -40,8 +51,11 @@ const ProductForm = ({ initialData, onSubmit, onCancel }) => {
                 <select name="category" value={formData.category} onChange={handleChange} 
                     style={{width: '100%', padding: '10px', background: 'rgba(0,0,0,0.2)', border: '1px solid #444', color: 'white', borderRadius: '5px'}}>
                     <option value="cafeteria">Cafetería</option>
+                    <option value="bebidas">Bebidas</option>
                     <option value="pasteleria">Pastelería</option>
+                    <option value="grano">Grano</option>
                     <option value="postres">Postres</option>
+                    <option value="otros">Otros</option>
                 </select>
             </div>
 
