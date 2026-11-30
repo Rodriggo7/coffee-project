@@ -1,0 +1,75 @@
+### 4. CREAR PRODUCTO: LATTE (8 Puntos)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "name": "Producto de testeo",
+    "price": 54000,
+    "category": "bebidas",
+    "basePoints": 1500,
+    "description": "Producto creado para pruebas"
+}
+
+###
+
+### 4. CREAR PRODUCTO: LATTE (8 Puntos)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "name": "Submarino",
+    "price": 2700,
+    "category": "bebidas",
+    "basePoints": 8,
+    "description": "Leche caliente con chocolate"
+}
+
+###
+
+### 5. CREAR PRODUCTO: TORTA RED VELVET (10 Puntos)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "name": "Red Velvet",
+    "price": 2500,
+    "category": "pasteleria",
+    "basePoints": 10,
+    "description": "Porción de torta premium"
+}
+
+###
+
+### 6. VER EL MENÚ COMPLETO
+GET http://localhost:3000/api/products
+
+### 7. EDITAR UN PRODUCTO (Cambiar precio o puntos)
+# Reemplaza EL_ID_AQUI por un ID real de un producto (ej: el del Latte)
+PUT http://localhost:3000/api/products/6939dbafdd0841224658e368
+Content-Type: application/json
+
+{
+    "name": "ProductoTesteado",
+    "price": 91218,
+    "basePoints": 10000
+}
+
+###
+
+### 8. ELIMINAR UN PRODUCTO (Borrado lógico)
+# Reemplaza EL_ID_AQUI por el ID del producto
+DELETE http://localhost:3000/api/products/6939f84ed354c94513ef3e5f
+
+
+### 4. CREAR PRODUCTO (AHORA PROTEGIDO)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+Authorization: Bearer <REEMPLAZAR_CON_TU_JWT_DE_ADMIN>
+
+{
+    "name": "Muffin Arándanos",
+    "price": 1800,
+    "category": "pasteleria",
+    "basePoints": 6,
+    "description": "Casero y fresco"
+}

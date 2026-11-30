@@ -1,0 +1,67 @@
+GET http://localhost:3000/
+
+###
+
+### 1. PRUEBA REAL DE ACUMULACIÓN (Fase 4)
+# Ahora usamos la ruta definitiva y enviamos los datos en el JSON
+POST http://localhost:3000/api/loyalty/accumulate
+Content-Type: application/json
+
+{
+    "userId": "69399472a98afa517f74f715", 
+    "paymentMethod": "app",
+    "products": [
+        { "name": "Cappuccino", "basePoints": 8 },
+        { "name": "Torta Chocolate", "basePoints": 10 }
+    ]
+}
+
+###
+
+### 2. PRUEBA DE REGISTRO (Para cuando terminemos Auth)
+# OJO: En tu modelo User definimos "email", no "username".
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+        "name": "Cliente Fiel",
+        "email": "cliente@gmail.com",
+        "password": "cliente1234",
+        "role": "client",
+        "points": 1250,
+        "level": "fan"
+}
+
+###
+
+### 2. PRUEBA DE REGISTRO (Para cuando terminemos Auth)
+# OJO: En tu modelo User definimos "email", no "username".
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+        "name": "Cliente Prueba",
+        "email": "test-client@gmail.com",
+        "password": "test",
+        "role": "client",
+        "points": 1250,
+        "level": "fan"
+}
+
+# {
+#     "name": "Liliana Cliente",
+#     "email": "cliente@test02.com",
+#     "password": "password1234",
+#     "role": "admin"
+# }
+
+###
+
+### 3. PRUEBA DE LOGIN (Para cuando terminemos Auth)
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente@test02.com",
+    "password": "password1234"
+}
