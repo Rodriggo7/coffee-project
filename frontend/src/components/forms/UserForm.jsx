@@ -9,7 +9,18 @@ const UserForm = ({ initialData, onSubmit, onCancel }) => {
             status: 'active',
         };
 
-        const [formData, setFormData] = useState(initialData || defaultData);
+        const [formData, setFormData] = useState(() =>
+            initialData
+                ? {
+                    ...defaultData,
+                    ...initialData,
+                    phone: initialData.phone || '',
+                    status:
+                        initialData.status ||
+                        (initialData.isActive === false ? 'inactive' : 'active'),
+                }
+                : defaultData
+        );
 
         const handleChange = (e) => {
         const  { name, value } = e.target;

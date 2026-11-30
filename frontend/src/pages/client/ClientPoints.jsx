@@ -6,9 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 
 export default function ClientPoints() {
     const { user } = useAuth();
-    
-    // Simulamos un saldo (luego vendrá de user.points)
-    const currentPoints = 1250; 
+    const currentPoints = user?.points ?? 0;
 
     // Simulamos un historial de movimientos
     const historyData = [
